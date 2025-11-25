@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP Achados On - Ofertas e Descontos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a3a52 0%, #0f2538 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+            color: white;
+        }
+
+        .logo-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.3));
+        }
+
+        .brand-title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            color: #1a3a52;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card-title::before {
+            content: "✱ ";
+        }
+
+        .spots-remaining {
+            color: #1a3a52;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .spots-remaining::before {
+            content: "⚡ ";
+        }
+
+        .spots-number {
+            color: #e74c3c;
+            font-size: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e8f4f8;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1a3a52 0%, #2c5f7f 100%);
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #1a3a52 0%, #2c5f7f 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(26, 58, 82, 0.4);
+        }
+
+        .cta-button::before {
+            content: "🔗 ";
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #0f2538 0%, #1a3a52 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 58, 82, 0.6);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        .members-list {
+            list-style: none;
+        }
+
+        .member-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #f0f8ff;
+            border-radius: 10px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .member-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1a3a52, #2c5f7f);
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .member-info {
+            flex: 1;
+        }
+
+        .member-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .member-status {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .footer {
+            background: #0a1a28;
+            padding: 20px;
+            text-align: center;
+            margin-top: auto;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-text {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .footer-text::before {
+            content: "⚡ ";
+        }
+
+        .footer-button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #1a3a52 0%, #2c5f7f 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .footer-button:hover {
+            background: linear-gradient(135deg, #0f2538 0%, #1a3a52 100%);
+            transform: scale(1.05);
+        }
+
+        .lightning-icon {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .lightning-1 {
+            top: 100px;
+            left: 50px;
+        }
+
+        .lightning-2 {
+            top: 80px;
+            right: 80px;
+            animation-delay: 1.5s;
+        }
+
+        @media (max-width: 768px) {
+            .brand-title {
+                font-size: 36px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            .card-title {
+                font-size: 18px;
+            }
+
+            .logo-circle {
+                width: 160px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="lightning-icon lightning-1">⚡</div>
+    <div class="lightning-icon lightning-2">⚡</div>
+
+    <div class="header">
+        <div class="logo-circle">
+            <img src="logo.png" alt="TOP Achados On Logo">
+        </div>
+        <h1 class="brand-title">TOP Achados On</h1>
+        <p class="subtitle">Ofertas e Descontos Imperdíveis</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Clique para entrar no grupo TOP Achados On</h2>
+            <p class="spots-remaining">Restam <span class="spots-number" id="spotsCount">15</span> vagas hoje</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <button class="cta-button" onclick="joinGroup()">Entrar no Grupo Agora!</button>
+
+        <ul class="members-list" id="membersList">
+            <li class="member-item">
+                <div class="member-avatar">👤</div>
+                <div class="member-info">
+                    <div class="member-name">André Moura</div>
+                    <div class="member-status">entrou no grupo agora</div>
+                </div>
+            </li>
+            <li class="member-item">
+                <div class="member-avatar">👤</div>
+                <div class="member-info">
+                    <div class="member-name">Thiago Nunes</div>
+                    <div class="member-status">entrou no grupo agora</div>
+                </div>
+            </li>
+            <li class="member-item">
+                <div class="member-avatar">👤</div>
+                <div class="member-info">
+                    <div class="member-name">Camila Ribeiro</div>
+                    <div class="member-status">entrou no grupo agora</div>
+                </div>
+            </li>
+            <li class="member-item">
+                <div class="member-avatar">👤</div>
+                <div class="member-info">
+                    <div class="member-name">Lucas Santos</div>
+                    <div class="member-status">entrou no grupo agora</div>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <span class="footer-text">ÚLTIMAS VAGAS</span>
+            <button class="footer-button" onclick="joinGroup()">Entrar no Grupo</button>
+        </div>
+    </div>
+
+    <script>
+        const GROUP_LINK = 'https://chat.whatsapp.com/Kh0sSt3eLnwFbvokLmnrwZ';
+        
+        const names = [
+            'André Moura', 'Thiago Nunes', 'Camila Ribeiro', 'Lucas Santos', 'Juliana Costa',
+            'Rafael Silva', 'Beatriz Oliveira', 'Fernando Lima', 'Mariana Souza', 'Pedro Alves',
+            'Amanda Ferreira', 'Bruno Martins', 'Carla Pereira', 'Diego Rodrigues', 'Fernanda Gomes',
+            'Gabriel Santos', 'Isabela Mendes', 'João Paulo', 'Larissa Dias', 'Matheus Cardoso',
+            'Natália Barbosa', 'Rodrigo Castro', 'Sabrina Araújo', 'Vinícius Rocha', 'Yasmin Pinto',
+            'Leonardo Barros', 'Patrícia Monteiro', 'Ricardo Cavalcanti', 'Tatiana Freitas', 'William Azevedo',
+            'Aline Carvalho', 'Carlos Eduardo', 'Débora Nascimento', 'Eduardo Campos', 'Flávia Moreira',
+            'Guilherme Teixeira', 'Helena Miranda', 'Igor Batista', 'Jéssica Ramos', 'Kevin Lopes'
+        ];
+
+        let currentSpots = 15;
+        let usedNames = new Set(['André Moura', 'Thiago Nunes', 'Camila Ribeiro', 'Lucas Santos']);
+
+        function joinGroup() {
+            window.open(GROUP_LINK, '_blank');
+        }
+
+        function updateSpots() {
+            if (currentSpots > 3) {
+                currentSpots--;
+                document.getElementById('spotsCount').textContent = currentSpots;
+                const percentage = (currentSpots / 15) * 100;
+                document.getElementById('progressBar').style.width = percentage + '%';
+            }
+        }
+
+        function getRandomName() {
+            const availableNames = names.filter(name => !usedNames.has(name));
+            if (availableNames.length === 0) {
+                usedNames.clear();
+                usedNames = new Set(['André Moura', 'Thiago Nunes', 'Camila Ribeiro', 'Lucas Santos']);
+                return getRandomName();
+            }
+            const randomName = availableNames[Math.floor(Math.random() * availableNames.length)];
+            usedNames.add(randomName);
+            return randomName;
+        }
+
+        function addNewMember() {
+            const membersList = document.getElementById('membersList');
+            
+            // IMPORTANTE: Só mantém 4 membros no máximo
+            if (membersList.children.length >= 4) {
+                membersList.removeChild(membersList.lastChild);
+            }
+            
+            const newName = getRandomName();
+            const newMember = document.createElement('li');
+            newMember.className = 'member-item';
+            newMember.innerHTML = `
+                <div class="member-avatar">👤</div>
+                <div class="member-info">
+                    <div class="member-name">${newName}</div>
+                    <div class="member-status">entrou no grupo agora</div>
+                </div>
+            `;
+            
+            membersList.insertBefore(newMember, membersList.firstChild);
+        }
+
+        function simulateActivity() {
+            updateSpots();
+            addNewMember();
+        }
+
+        // Barra de progresso inicial
+        document.getElementById('progressBar').style.width = '100%';
+
+        // Atualiza a cada 8-15 segundos
+        setInterval(() => {
+            simulateActivity();
+        }, Math.random() * 7000 + 8000);
+
+        // Primeira atualização após 5 segundos
+        setTimeout(simulateActivity, 5000);
+    </script>
+</body>
+</html>
